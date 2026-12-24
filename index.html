@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Vista previa preparada por Nicolás Behar (Servicios IA), diciembre 2026. Fotos de muestra (Unsplash).
      Orden: portada (su lema, qué hace y dónde) > cotizar (el cliente reconoce lo que le pasa y sale con el mensaje hecho)
-     > el evaporador (momento de scroll: cómo se trabaja, con el auto que escribió) > trabajos publicados (prueba)
+     > el evaporador (momento de scroll: cómo se trabaja, con el auto que escribió)
      > piezas (qué vende e instala) > reseña > antes de venir (lo que siempre preguntan) > visita. -->
 <html lang="es">
 <head>
@@ -104,19 +104,6 @@ legend{font-weight:650;font-size:20px;padding:0;margin-bottom:14px}
 .cuenta b{display:block;font-size:clamp(44px,4.6vw,72px);line-height:.95;font-variant-numeric:tabular-nums}
 .cuenta span{color:#c6d1d9}
 
-/* Trabajos */
-.hechos{padding-block:var(--alto)}
-.hechos h2{max-width:13em}
-.hechos .caja>p{font-size:19px;color:var(--gris);max-width:35em;margin:16px 0 clamp(30px,5vh,52px)}
-.dos{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,4vw,68px);align-items:stretch}
-.dos figure{border-radius:16px;overflow:hidden;min-height:340px}
-.lista{list-style:none;padding:0;display:grid}
-.lista button{width:100%;text-align:left;display:grid;grid-template-columns:clamp(58px,5.2vw,82px) 1fr;align-items:baseline;gap:2px 18px;padding:17px 14px;border-radius:10px;transition:background .18s}
-.lista b{font-size:clamp(23px,2.1vw,32px);font-weight:650;line-height:1.15}
-.lista i{font-style:normal;font-size:clamp(23px,2.1vw,32px);color:var(--gris);font-variant-numeric:tabular-nums;line-height:1.15}
-.lista span{grid-column:2;color:var(--gris)}
-@media(hover:hover){.lista button:hover{background:var(--hielo-2)}}
-
 /* Piezas */
 .piezas{background:#fff;padding-block:var(--alto)}
 .piezas .caja{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:center}
@@ -170,7 +157,7 @@ body>footer{background:var(--noche);color:#a9b8c3;padding:26px 0 96px}
 @media(max-width:900px){
  nav{display:none}
  .portada h1{font-size:clamp(39px,12.3vw,86px)}
- .cot .caja,.dos,.piezas .caja,.preg .caja{grid-template-columns:minmax(0,1fr)}
+ .cot .caja,.piezas .caja,.preg .caja{grid-template-columns:minmax(0,1fr)}
  .res,.visita{grid-template-columns:minmax(0,1fr)}
  .res .foto{min-height:44svh}
  .circ text{font-size:29px}
@@ -194,7 +181,7 @@ body>footer{background:var(--noche);color:#a9b8c3;padding:26px 0 96px}
 </head>
 <body>
 <a class="salto" href="#cotizar">Saltar a la cotización</a>
-<header><div class="caja"><strong>José Auto Air</strong><nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#piezas">Piezas</a><a href="#antes">Antes de venir</a><a href="#visita">Cómo llegar</a></nav></div></header>
+<header><div class="caja"><strong>José Auto Air</strong><nav aria-label="Principal"><a href="#piezas">Piezas</a><a href="#antes">Antes de venir</a><a href="#visita">Cómo llegar</a></nav></div></header>
 <main>
 <section class="portada" id="portada">
   <picture><source media="(max-width:900px)" srcset="img/rejilla-m.webp"><img src="img/rejilla-l.webp" alt="Rejilla del aire acondicionado de un auto" fetchpriority="high"></picture>
@@ -283,15 +270,6 @@ body>footer{background:var(--noche);color:#a9b8c3;padding:26px 0 96px}
   </div></div>
 </div></section>
 
-<section class="hechos" id="trabajos"><div class="caja">
-  <h2>Trabajos que ya salieron fríos</h2>
-  <p>Estos los publicó José en su Facebook. Toque el que se parezca al suyo y se escribe en su cotización.</p>
-  <div class="dos">
-    <figure><img src="img/tacoma-l.webp" srcset="img/tacoma-m.webp 800w, img/tacoma-l.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" loading="lazy" alt="Toyota Tacoma"></figure>
-    <ul class="lista" id="lista"></ul>
-  </div>
-</div></section>
-
 <section class="piezas" id="piezas"><div class="caja">
   <div class="txt"><h2>Las piezas que hacen el frío</h2>
     <p>El gas da esta vuelta sin parar. Si una pieza falla, todo el aire lo siente. Toque una para ver qué hace.</p>
@@ -350,19 +328,14 @@ const SINT=[
  ['Hace ruido','hace ruido cuando lo prendo','Si suena al prender el aire, se empieza por el compresor, su clutch y la correa.','<path d="M6 13v8h5l7 6V7l-7 6zM23 13a6 6 0 0 1 0 8M27 9a12 12 0 0 1 0 16"/>'],
  ['Moja la alfombra','me está mojando la alfombra','El agua del evaporador debe caer debajo del auto. Si cae adentro, lo más común es el desagüe tapado.','<path d="M4 27h26M10 6v4M17 4v8M24 6v4M10 15v4M17 17v4M24 15v4"/>']];
 $('#sint').innerHTML=SINT.map(([n,,,d],i)=>`<label><input type="radio" name="s" value="${i}"${i?'':' checked'}><span><svg viewBox="0 0 34 34" aria-hidden="true">${d}</svg>${n}</span></label>`).join('');
-const f=$('#f'); let como='';
+const f=$('#f');
 function escribir(){
  const d=new FormData(f), a=d.get('auto').trim(), y=d.get('ano').trim(), car=[a,y].filter(Boolean).join(' '), s=SINT[d.get('s')];
  $('#dt').textContent=s[0]; $('#dx').textContent=s[2];
- const t=`Saludos, José. Quiero cotizar el aire de mi auto.\n\nAuto: ${car||'se lo digo por aquí'}\nLo que hace: ${s[1]}${como?`\nVi este trabajo: ${como}`:''}\n\n¿Cuándo lo puedo llevar?`;
+ const t=`Saludos, José. Quiero cotizar el aire de mi auto.\n\nAuto: ${car||'se lo digo por aquí'}\nLo que hace: ${s[1]}\n\n¿Cuándo lo puedo llevar?`;
  $('#msg').textContent=t; $('#wa').href=wa(t); $('#tauto').textContent=car||'Toyota Tacoma 2018';
 }
 f.addEventListener('input',escribir); f.addEventListener('submit',e=>e.preventDefault());
-
-/* Trabajos publicados en su Facebook */
-const HECHOS=[['2018','Toyota Tacoma','Evaporador'],['2006','Toyota 4Runner','Compresor, condensador y tensor de la correa'],['2012','Smart','Evaporador y condensador'],['2007','Toyota FJ Cruiser','Evaporador'],['2022','Kia Forte','Evaporador']];
-$('#lista').innerHTML=HECHOS.map(([y,a,t])=>`<li><button type="button"><i>${y}</i><b>${a}</b><span>${t}</span></button></li>`).join('');
-$$('#lista button').forEach((b,i)=>b.addEventListener('click',()=>{const [y,a,t]=HECHOS[i]; como=`${a} ${y}, ${t.toLowerCase()}`; escribir(); $('#cotizar').scrollIntoView(); f.elements.auto.focus({preventScroll:true})}));
 
 /* Piezas: [nombre, qué hace, x, y, dibujo, texto x, texto y] */
 const PZ=[
