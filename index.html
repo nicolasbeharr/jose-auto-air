@@ -1,0 +1,426 @@
+<!doctype html>
+<!-- Vista previa preparada por Nicolás Behar (Servicios IA), diciembre 2026. Fotos de muestra (Unsplash).
+     Orden: portada (su lema, qué hace y dónde) > cotizar (el cliente reconoce lo que le pasa y sale con el mensaje hecho)
+     > el evaporador (momento de scroll: cómo se trabaja, con el auto que escribió) > trabajos publicados (prueba)
+     > piezas (qué vende e instala) > reseña > antes de venir (lo que siempre preguntan) > visita. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>José Auto Air | Aire acondicionado de autos en Vega Baja</title>
+<meta name="description" content="Piezas e instalación de aire acondicionado para autos y camiones en Vega Baja. Diga qué le hace el aire y pida su cotización por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Nicolás Behar">
+<meta property="og:title" content="José Auto Air, Vega Baja">
+<meta property="og:description" content="Enfriando lo que otros refrescan. Pida su cotización por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nicolasbeharr.github.io/jose-auto-air/img/og.jpg">
+<meta name="theme-color" content="#0c1116">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,100,400..700;1,112,700&display=swap" rel="stylesheet">
+<style>
+:root{--hielo:#e7eef2;--hielo-2:#d3dfe6;--noche:#0c1116;--noche-2:#18212a;--gris:#475561;--rojo:#d3121c;--rojo-2:#ab0c15;--frio:#5cc3f2;
+--c:"Saira",system-ui,sans-serif;--lado:clamp(20px,4.6vw,72px);--sale:cubic-bezier(.22,.8,.24,1);--alto:clamp(80px,12vh,140px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--hielo);color:var(--noche);font:400 17px/1.55 var(--c);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:5px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{font-stretch:112%;font-style:italic;font-weight:700;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,70px)}
+h3{font-weight:650;line-height:1.2}
+p{text-wrap:pretty}
+.caja{padding-inline:var(--lado);max-width:1520px;margin-inline:auto}
+.salto{position:absolute;left:-999px;top:10px;background:#fff;color:var(--noche);padding:12px 18px;z-index:99}
+.salto:focus{left:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:8px;background:var(--rojo);color:#fff;font-weight:650;text-decoration:none;transition:background .2s,transform .16s var(--sale)}
+.btn:active{transform:scale(.97)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(hover:hover){.btn:hover{background:var(--rojo-2)}}
+
+header{position:absolute;inset:0 0 auto;z-index:9;color:#fff}
+header .caja{display:flex;justify-content:space-between;align-items:center;height:78px}
+header strong{font-size:21px;font-weight:700;font-style:italic;font-stretch:112%}
+nav{display:flex;gap:30px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+@media(hover:hover){nav a:hover{text-decoration:underline}}
+
+/* Portada */
+.portada{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--noche);color:#fff;overflow:hidden}
+.portada picture{position:absolute;inset:0}
+.portada picture img{animation:entra 1.6s var(--sale) both}
+@keyframes entra{from{transform:scale(1.07)}to{transform:none}}
+.portada:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,16,.94) 8%,rgba(8,12,16,.62) 46%,rgba(8,12,16,.12) 78%,rgba(8,12,16,.5))}
+#aire{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.portada .caja{position:relative;z-index:2;width:100%;padding-block:110px clamp(30px,6vh,64px)}
+.portada h1{font-size:clamp(45px,8.3vw,138px);line-height:.93;max-width:10.5em}
+.pie{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:22px 48px;margin-top:clamp(20px,4vh,40px)}
+.pie p{font-size:clamp(18px,1.45vw,22px);line-height:1.45;max-width:31em}
+.pie div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+
+/* Cotizar */
+.cot{padding-block:var(--alto)}
+.cot .caja{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,88px);align-items:start}
+.cot h2{margin-bottom:34px}
+fieldset{border:0;padding:0;margin:0 0 32px;min-width:0}
+legend{font-weight:650;font-size:20px;padding:0;margin-bottom:14px}
+.auto{display:grid;grid-template-columns:120px 1fr;gap:12px}
+.auto label{font-weight:500;font-size:16px}
+.auto input{display:block;width:100%;height:54px;margin-top:6px;padding:0 16px;background:#fff;border:1px solid #7d8d98;border-radius:8px;font-size:18px}
+.auto input::placeholder{color:#5f6e79}
+.sint{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sint label{position:relative;cursor:pointer}
+.sint input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sint span{display:flex;align-items:center;gap:14px;min-height:70px;padding:10px 16px;border-radius:8px;background:var(--hielo-2);font-weight:600;line-height:1.25;transition:background .18s,color .18s}
+.sint svg{width:34px;height:34px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sint input:checked+span{background:var(--noche);color:#fff}
+.sint input:focus-visible+span{outline:3px solid var(--rojo);outline-offset:3px}
+@media(hover:hover){.sint label:hover input:not(:checked)+span{background:#c4d3dc}}
+.sale{position:sticky;top:24px;background:var(--noche);color:#fff;border-radius:16px;padding:clamp(22px,2.4vw,36px)}
+.sale h3{font-size:25px;margin-bottom:8px}
+.sale p{color:#c6d1d9;min-height:6.2em}
+.sale output{display:block;background:#0b5a48;border-radius:12px 3px 12px 12px;padding:14px 18px;margin-top:20px;white-space:pre-line;overflow-wrap:anywhere}
+.sale .btn{width:100%;margin-top:18px}
+
+/* El evaporador */
+.obra{height:560vh;background:var(--noche);color:#fff;position:relative}
+.fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.escena{position:relative;overflow:hidden}
+.escena svg{position:absolute;inset:0;width:100%;height:100%}
+.dice{position:relative;z-index:2;background:var(--noche);padding:clamp(20px,3.4vh,36px) 0 clamp(18px,3vh,34px)}
+.dice .caja{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr) auto;gap:16px clamp(28px,4vw,72px);align-items:start}
+.dice h2{font-size:clamp(29px,3.5vw,54px)}
+.pasos{list-style:none;padding:0;display:grid}
+.pasos li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s,transform .4s var(--sale),visibility .28s}
+.pasos .on{opacity:1;visibility:visible;transform:none}
+.pasos h3{font-size:clamp(21px,1.8vw,27px);margin-bottom:5px}
+.pasos p{color:#c6d1d9;max-width:34em}
+.cuenta{order:3;text-align:right;line-height:1.15;min-width:8.6em}
+.cuenta b{display:block;font-size:clamp(44px,4.6vw,72px);line-height:.95;font-variant-numeric:tabular-nums}
+.cuenta span{color:#c6d1d9}
+
+/* Trabajos */
+.hechos{padding-block:var(--alto)}
+.hechos h2{max-width:13em}
+.hechos .caja>p{font-size:19px;color:var(--gris);max-width:35em;margin:16px 0 clamp(30px,5vh,52px)}
+.dos{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,4vw,68px);align-items:stretch}
+.dos figure{border-radius:16px;overflow:hidden;min-height:340px}
+.lista{list-style:none;padding:0;display:grid}
+.lista button{width:100%;text-align:left;display:grid;grid-template-columns:clamp(58px,5.2vw,82px) 1fr;align-items:baseline;gap:2px 18px;padding:17px 14px;border-radius:10px;transition:background .18s}
+.lista b{font-size:clamp(23px,2.1vw,32px);font-weight:650;line-height:1.15}
+.lista i{font-style:normal;font-size:clamp(23px,2.1vw,32px);color:var(--gris);font-variant-numeric:tabular-nums;line-height:1.15}
+.lista span{grid-column:2;color:var(--gris)}
+@media(hover:hover){.lista button:hover{background:var(--hielo-2)}}
+
+/* Piezas */
+.piezas{background:#fff;padding-block:var(--alto)}
+.piezas .caja{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:center}
+.piezas .txt>p{margin-top:16px;color:var(--gris);font-size:19px}
+.ficha{margin-top:26px;min-height:8.6em}
+.ficha h3{font-size:28px;margin-bottom:6px}
+.circ{width:100%;height:auto;display:block;overflow:visible}
+.circ text{font:600 21px var(--c);fill:var(--noche)}
+.tubo{fill:none;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.corre{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 26;animation:corre 1.3s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-28}}
+.pz{cursor:pointer;outline:0}
+.pz .cu{fill:var(--hielo);stroke:var(--noche);stroke-width:3;transition:fill .2s}
+.pz .de{fill:none;stroke:var(--noche);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.pz[aria-pressed=true] .cu{fill:var(--noche)}
+.pz[aria-pressed=true] .de{stroke:#fff}
+.pz:focus-visible .cu{stroke:var(--rojo);stroke-width:7}
+@media(hover:hover){.pz:hover:not([aria-pressed=true]) .cu{fill:var(--hielo-2)}}
+
+/* Reseña */
+.res{position:relative;background:#120d09;color:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:min(86svh,760px)}
+.res .foto{position:relative;min-height:340px}
+.res .foto img{position:absolute;inset:0}
+.res blockquote{align-self:center;padding:var(--alto) var(--lado)}
+.res blockquote p{font-size:clamp(30px,3.5vw,54px);font-weight:600;line-height:1.14}
+.res footer{margin-top:24px;color:#d9d0c8}
+
+/* Antes de venir */
+.preg{padding-block:var(--alto)}
+.preg .caja{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px clamp(32px,6vw,110px)}
+details{border-radius:10px;background:var(--hielo-2);margin-bottom:10px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:66px;padding:12px 22px;font-weight:600;font-size:19px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:11px;height:11px;flex:none;border:solid;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+[open] summary:after{transform:translateY(3px) rotate(225deg)}
+details p{padding:0 22px 22px;max-width:40em}
+
+/* Visita */
+.visita{display:grid;grid-template-columns:1fr 1fr;background:var(--noche);color:#fff}
+.visita .txt{padding:var(--alto) var(--lado)}
+.visita dl{margin:30px 0 34px;display:grid;gap:18px}
+.visita dt{color:#a9b8c3}
+.visita dd{margin:0;font-size:20px;font-weight:500;line-height:1.4}
+.visita dd a{display:inline-flex;align-items:center;min-height:44px}
+.visita iframe{border:0;width:100%;height:100%;min-height:420px}
+body>footer{background:var(--noche);color:#a9b8c3;padding:26px 0 96px}
+.previa{position:fixed;left:12px;bottom:12px;z-index:20;background:rgba(255,255,255,.95);color:#1b242c;font-size:14px;font-weight:500;padding:7px 13px;border-radius:7px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.previa{transition:opacity .25s}.previa.no{opacity:0;visibility:hidden}
+.barra{display:none}
+
+@media(max-width:900px){
+ nav{display:none}
+ .portada h1{font-size:clamp(39px,12.3vw,86px)}
+ .cot .caja,.dos,.piezas .caja,.preg .caja{grid-template-columns:minmax(0,1fr)}
+ .res,.visita{grid-template-columns:minmax(0,1fr)}
+ .res .foto{min-height:44svh}
+ .circ text{font-size:29px}
+ .sale{position:static}
+ .sale p{min-height:0}
+ .dice .caja{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center}
+ .pasos{grid-column:1/-1}
+ .cuenta{order:0;min-width:0;font-size:15px}
+ .cuenta b{font-size:42px}
+ .barra{display:block;position:fixed;inset:auto 0 0;z-index:19;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--hielo);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--sale),visibility .3s}
+ .barra .btn{width:100%}
+ .barra.on{transform:none;visibility:visible}
+ .previa{bottom:auto;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap}
+ header .caja{height:auto;padding-top:52px}
+}
+@media(max-width:520px){.sint span{flex-direction:column;align-items:flex-start;gap:8px;min-height:104px;padding:14px}.auto{grid-template-columns:92px 1fr}.pie .btn{width:100%}}
+@media(max-width:360px){.dice h2{font-size:23px}.pasos p{font-size:16px;line-height:1.4}}
+@media(max-height:520px) and (orientation:landscape){.dice{padding:10px 0}.dice h2{font-size:22px}.pasos p{font-size:15px;line-height:1.35}.cuenta b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="salto" href="#cotizar">Saltar a la cotización</a>
+<header><div class="caja"><strong>José Auto Air</strong><nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#piezas">Piezas</a><a href="#antes">Antes de venir</a><a href="#visita">Cómo llegar</a></nav></div></header>
+<main>
+<section class="portada" id="portada">
+  <picture><source media="(max-width:900px)" srcset="img/rejilla-m.webp"><img src="img/rejilla-l.webp" alt="Rejilla del aire acondicionado de un auto" fetchpriority="high"></picture>
+  <canvas id="aire" aria-hidden="true"></canvas>
+  <div class="caja">
+    <h1>Enfriando lo que otros refrescan</h1>
+    <div class="pie">
+      <p>Piezas e instalación de aire acondicionado para autos y camiones, en Vega Baja.</p>
+      <div><a class="btn" href="#cotizar">Cotizar mi auto</a><a class="lnk" href="tel:+17873468889">Llamar al (787) 346-8889</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cot" id="cotizar"><div class="caja">
+  <form id="f">
+    <h2>¿Qué le está haciendo el aire?</h2>
+    <fieldset><legend>Su auto</legend><div class="auto">
+      <label>Año<input name="ano" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2018"></label>
+      <label>Marca y modelo<input name="auto" maxlength="26" autocomplete="off" placeholder="Toyota Tacoma"></label>
+    </div></fieldset>
+    <fieldset><legend>Lo que nota</legend><div class="sint" id="sint"></div></fieldset>
+  </form>
+  <div class="sale">
+    <h3 id="dt"></h3><p id="dx" aria-live="polite"></p>
+    <output id="msg" for="f"></output>
+    <a class="btn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  </div>
+</div></section>
+
+<section class="obra" id="obra"><div class="fijo">
+  <div class="escena"><svg viewBox="0 0 1800 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un tablero de auto que se desmonta para cambiar el evaporador y se vuelve a armar">
+    <defs>
+      <linearGradient id="cal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8742a"/><stop offset="1" stop-color="#ffd58a"/></linearGradient>
+      <linearGradient id="fri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8fc0"/><stop offset="1" stop-color="#cdeaf6"/></linearGradient>
+      <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a545d"/><stop offset=".12" stop-color="#323b43"/><stop offset="1" stop-color="#1b2127"/></linearGradient>
+      <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f6"/><stop offset=".5" stop-color="#8b99a3"/><stop offset="1" stop-color="#d5dde2"/></linearGradient>
+      <linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fa"/><stop offset="1" stop-color="#a9b7c0"/></linearGradient>
+      <linearGradient id="su" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7a5c"/><stop offset="1" stop-color="#54432f"/></linearGradient>
+      <pattern id="an" width="16" height="22" patternUnits="userSpaceOnUse"><path d="M2 0l12 5.500-12 5.500 12 5.500L2 22" fill="none" stroke="#6f7f8a" stroke-width="2"/><path d="M0 0v22" stroke="#fff" stroke-width="3"/></pattern>
+      <pattern id="as" width="16" height="22" patternUnits="userSpaceOnUse"><path d="M2 0l12 5.500-12 5.500 12 5.500L2 22" fill="none" stroke="#33281a" stroke-width="2.500"/><path d="M0 0v22" stroke="#a08a69" stroke-width="3"/></pattern>
+      <filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+      <g id="tor"><circle r="13" fill="url(#cr)" stroke="#0c1116" stroke-width="2"/><path d="M-6 0H6M0-6V6" stroke="#1b2127" stroke-width="3.500" stroke-linecap="round"/></g>
+    </defs>
+    <!-- afuera -->
+    <rect width="1800" height="330" fill="url(#cal)"/><circle class="sol" cx="1090" cy="110" r="52" fill="#fff3cf"/>
+    <rect class="fr" width="1800" height="330" fill="url(#fri)"/>
+    <path d="M0 250Q160 170 330 215T660 190 960 225 1290 175 1560 215 1800 185V340H0z" fill="#24505a" opacity=".62"/><path d="M0 280Q240 225 480 258T980 250 1420 262 1800 236V340H0z" fill="#173a41" opacity=".85"/>
+    <g fill="none" stroke="#12292e" stroke-width="7" stroke-linecap="round"><path d="M668 270Q676 200 664 138"/><path d="M664 138q-34-26-60 2M664 138q-20-42-54-36M664 138q12-40 46-34M664 138q36-20 58 12M664 138q-28 10-32 38M664 138q26 12 28 38"/></g>
+    <!-- detrás del tablero -->
+    <rect y="286" width="1800" height="420" fill="#10161b"/>
+    <rect y="306" width="1800" height="26" fill="url(#cr)" opacity=".5"/>
+    <g fill="none" stroke-width="8" stroke-linecap="round"><path d="M0 420Q320 360 620 430" stroke="#a3202a"/><path d="M0 442Q320 384 620 452" stroke="#d8a62c"/><path d="M0 464Q320 408 620 474" stroke="#2e6f98"/><path d="M1180 420q300 90 620 10" stroke="#2e6f98"/><path d="M1180 446q300 90 620 10" stroke="#8a979f"/></g>
+    <rect x="650" y="342" width="500" height="256" rx="22" fill="#262f37" stroke="#46525c" stroke-width="4"/>
+    <rect x="722" y="368" width="356" height="206" rx="8" fill="#070a0d"/>
+    <g id="viejo"><path d="M1060 412h70M1060 440h70" stroke="#6b563b" stroke-width="13" stroke-linecap="round"/><rect x="738" y="380" width="324" height="182" rx="8" fill="url(#su)"/><rect x="752" y="402" width="296" height="138" fill="url(#as)"/><g fill="#2c2115" opacity=".78"><path d="M790 418q42-22 74 8t-14 48-70-12 10-44zM936 470q50-24 84 6t-22 54-84-10 22-50zM960 404q30-10 44 8t-26 24-18-32z"/></g></g>
+    <g id="nuevo"><path d="M1060 412h70M1060 440h70" stroke="#cfd9df" stroke-width="13" stroke-linecap="round"/><rect x="738" y="380" width="324" height="182" rx="8" fill="url(#al)"/><rect x="752" y="402" width="296" height="138" fill="#c3d0d8"/><rect x="752" y="402" width="296" height="138" fill="url(#an)"/><path d="M748 390h300" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+    <!-- tablero -->
+    <g id="tab">
+      <path d="M0 300Q130 236 330 238T640 288Q900 262 1160 288 1500 262 1800 300V760H0z" fill="url(#tb)"/>
+      <path d="M0 303Q130 239 330 241T640 291Q900 265 1160 291 1500 265 1800 303" fill="none" stroke="#76838d" stroke-width="3"/>
+      <path d="M620 292Q900 268 1180 292L1150 760H650z" fill="#20272e"/>
+      <g id="rej"></g>
+      <g id="soplo" fill="none" stroke-width="24" stroke-linecap="round" filter="url(#bl)"></g>
+      <rect x="716" y="466" width="368" height="142" rx="14" fill="#05080a" stroke="#4c5963" stroke-width="3"/>
+      <text id="tauto" x="900" y="502" text-anchor="middle" fill="#c6d1d9" style="font:500 23px var(--c)"></text>
+      <text id="tgrad" x="900" y="585" text-anchor="middle" style="font:650 80px var(--c);font-variant-numeric:tabular-nums"></text>
+      <g fill="#12181d" stroke="url(#cr)" stroke-width="5"><circle cx="760" cy="662" r="30"/><circle cx="900" cy="662" r="30"/><circle cx="1040" cy="662" r="30"/></g><path d="M760 640v12M900 640v12M1040 640v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M1270 430h390q18 0 16 18l-16 150q-2 16-18 16h-354q-16 0-18-16l-16-150q-2-18 16-18z" fill="#232b32" stroke="#4c5963" stroke-width="3"/><rect x="1430" y="452" width="70" height="14" rx="7" fill="#0c1116"/>
+      <path d="M170 330Q330 268 490 330V420H170z" fill="#10161b"/><circle cx="270" cy="384" r="52" fill="#070a0d" stroke="#76838d" stroke-width="3"/><circle cx="394" cy="384" r="52" fill="#070a0d" stroke="#76838d" stroke-width="3"/><path d="M270 384l-26-28M394 384l24-32" stroke="#d3121c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="332" cy="560" r="196" fill="none" stroke="#0a0e12" stroke-width="40"/><circle cx="332" cy="560" r="205" fill="none" stroke="#4c5963" stroke-width="3"/><path d="M144 540h376l-60 60q-40 44-128 44t-128-44z" fill="#151b20"/><circle cx="332" cy="572" r="54" fill="#232b32" stroke="#4c5963" stroke-width="3"/>
+    </g>
+    <!-- bandeja y tornillos -->
+    <g id="band"><path d="M690 622h420l-20 60q-3 10-14 10H724q-11 0-14-10z" fill="#c5161f"/><path d="M700 632h400l-14 46H714z" fill="#7d0d13"/></g>
+    <g id="tors"></g>
+  </svg></div>
+  <div class="dice"><div class="caja">
+    <h2>Cambiar un evaporador, sin tornillos sueltos</h2>
+    <div class="cuenta" aria-hidden="true"><b id="num">0</b><span>tornillos afuera</span></div>
+    <ol class="pasos">
+      <li><h3>Llega soplando caliente</h3><p>El evaporador va escondido detrás del tablero. Cuando se pica, el gas se escapa y el aire deja de enfriar.</p></li>
+      <li><h3>Se baja el tablero</h3><p>Los tornillos salen uno por uno y se quedan juntos en la bandeja.</p></li>
+      <li><h3>Sale el viejo y entra el nuevo</h3><p>El evaporador dañado se saca completo y el nuevo va en su mismo sitio.</p></li>
+      <li><h3>Vuelve cada tornillo</h3><p>El tablero se arma como estaba. La bandeja tiene que quedar vacía.</p></li>
+      <li><h3>Se va enfriando</h3><p>Se carga el gas y se mide la temperatura en la rejilla antes de entregarle el auto.</p></li>
+    </ol>
+  </div></div>
+</div></section>
+
+<section class="hechos" id="trabajos"><div class="caja">
+  <h2>Trabajos que ya salieron fríos</h2>
+  <p>Estos los publicó José en su Facebook. Toque el que se parezca al suyo y se escribe en su cotización.</p>
+  <div class="dos">
+    <figure><img src="img/tacoma-l.webp" srcset="img/tacoma-m.webp 800w, img/tacoma-l.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" loading="lazy" alt="Toyota Tacoma"></figure>
+    <ul class="lista" id="lista"></ul>
+  </div>
+</div></section>
+
+<section class="piezas" id="piezas"><div class="caja">
+  <div class="txt"><h2>Las piezas que hacen el frío</h2>
+    <p>El gas da esta vuelta sin parar. Si una pieza falla, todo el aire lo siente. Toque una para ver qué hace.</p>
+    <div class="ficha" aria-live="polite"><h3 id="pt"></h3><p id="pp"></p><a class="lnk" id="pw" target="_blank" rel="noopener"></a></div></div>
+  <svg class="circ" viewBox="0 0 760 560" role="group" aria-label="Circuito del aire acondicionado">
+    <path class="tubo" stroke="#d3121c" d="M140 420V130H380"/><path class="tubo" stroke="#e8842a" d="M380 130H620V270"/><path class="tubo" stroke="#2f9fd6" d="M620 270V440H140"/>
+    <path class="corre" d="M140 420V130H620V440H140"/>
+    <g id="pzs"></g>
+  </svg>
+</div></section>
+
+<section class="res" aria-label="Reseña">
+  <div class="foto"><img src="img/manos-l.webp" srcset="img/manos-m.webp 700w, img/manos-l.webp 1400w" sizes="(max-width:900px) 100vw, 50vw" loading="lazy" alt="Manos de un mecánico trabajando en un motor"></div>
+  <blockquote><p>“Excelente servicio, muy amable y precios razonables.”</p><footer>Peter Plewnia, en Facebook, junio de 2026.<br>El 92% recomienda el taller, según 9 opiniones.</footer></blockquote>
+</section>
+
+<section class="preg" id="antes"><div class="caja">
+  <h2>Antes de venir</h2>
+  <div>
+    <details open><summary>¿Hay que sacar cita?</summary><p>Se atiende por orden de llegada, de lunes a viernes desde las 8:00 de la mañana. Si es un trabajo grande, escriba primero para tener la pieza lista.</p></details>
+    <details><summary>¿Cuánto me sale?</summary><p>Depende del auto y de la pieza. Mande el año, la marca y lo que le hace el aire, y le contestamos con un estimado.</p></details>
+    <details><summary>¿Cuánto se tarda?</summary><p>Revisarlo y cargar gas toma cerca de una hora. Un evaporador puede tomar el día completo, porque hay que bajar el tablero.</p></details>
+    <details><summary>¿Trabajan camiones?</summary><p>Sí. Se venden e instalan piezas de aire para autos y camiones.</p></details>
+    <details><summary>¿El trabajo tiene garantía?</summary><p>90 días en la mano de obra. La pieza lleva la garantía de su fabricante.</p></details>
+  </div>
+</div></section>
+
+<section class="visita" id="visita">
+  <div class="txt">
+    <h2>En la marginal de Brasilia</h2>
+    <dl>
+      <div><dt>Dirección</dt><dd>Urb. Brasilia, B20 calle 4<br>Vega Baja, PR 00693</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a viernes, 8:00&nbsp;a.&nbsp;m. a 5:00&nbsp;p.&nbsp;m.<br>Por orden de llegada</dd></div>
+      <div><dt>Teléfono y WhatsApp</dt><dd><a href="tel:+17873468889">(787) 346-8889</a></dd></div>
+      <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/joseautoairvegabaja/" target="_blank" rel="noopener">Jose Auto Air Vega Baja</a></dd></div>
+    </dl>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=18.4457732,-66.3818897" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <iframe title="Mapa del taller en Vega Baja" loading="lazy" src="https://www.google.com/maps?q=18.4457732,-66.3818897&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+</section>
+</main>
+<footer><div class="caja">José Auto Air, Vega Baja, Puerto Rico</div></footer>
+<div class="barra" id="barra"><a class="btn" href="#cotizar">Cotizar mi auto</a></div>
+<div class="previa" id="previa">Vista previa · todo se personaliza</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], TEL='17873468889';
+const wa=t=>`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`, quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Cotizar: [lo que nota, como lo dice el mensaje, qué puede ser, dibujo] */
+const SINT=[
+ ['Sopla caliente','sopla caliente','Casi siempre le falta gas porque se está escapando por algún sitio. Se busca el escape antes de volver a cargarlo. También puede ser el compresor.','<path d="M10 28c-4-5 4-8 0-13M17 28c-4-5 4-8 0-13M24 28c-4-5 4-8 0-13M7 7h20"/>'],
+ ['Solo enfría corriendo','enfría corriendo, pero parado se calienta','Parado en el tapón, el condensador depende del abanico. Se revisa el abanico, el condensador y la carga de gas.','<circle cx="17" cy="17" r="12"/><path d="M17 17l7-5M17 9v2M25 17h-2M9 17h2"/>'],
+ ['Sopla poquito','sopla bien poquito','Puede ser el filtro de cabina tapado, el motor del abanico o un evaporador sucio que no deja pasar el aire.','<path d="M5 13h13a4 4 0 1 0-4-4M5 20h9"/>'],
+ ['Huele a humedad','huele a humedad','El evaporador se queda mojado y ahí crece el mal olor. Se limpia, se cambia el filtro y se revisa el desagüe.','<path d="M17 5c6 8 9 12 9 16a9 9 0 0 1-18 0c0-4 3-8 9-16zM13 22a4 4 0 0 0 4 4"/>'],
+ ['Hace ruido','hace ruido cuando lo prendo','Si suena al prender el aire, se empieza por el compresor, su clutch y la correa.','<path d="M6 13v8h5l7 6V7l-7 6zM23 13a6 6 0 0 1 0 8M27 9a12 12 0 0 1 0 16"/>'],
+ ['Moja la alfombra','me está mojando la alfombra','El agua del evaporador debe caer debajo del auto. Si cae adentro, lo más común es el desagüe tapado.','<path d="M4 27h26M10 6v4M17 4v8M24 6v4M10 15v4M17 17v4M24 15v4"/>']];
+$('#sint').innerHTML=SINT.map(([n,,,d],i)=>`<label><input type="radio" name="s" value="${i}"${i?'':' checked'}><span><svg viewBox="0 0 34 34" aria-hidden="true">${d}</svg>${n}</span></label>`).join('');
+const f=$('#f'); let como='';
+function escribir(){
+ const d=new FormData(f), a=d.get('auto').trim(), y=d.get('ano').trim(), car=[a,y].filter(Boolean).join(' '), s=SINT[d.get('s')];
+ $('#dt').textContent=s[0]; $('#dx').textContent=s[2];
+ const t=`Saludos, José. Quiero cotizar el aire de mi auto.\n\nAuto: ${car||'se lo digo por aquí'}\nLo que hace: ${s[1]}${como?`\nVi este trabajo: ${como}`:''}\n\n¿Cuándo lo puedo llevar?`;
+ $('#msg').textContent=t; $('#wa').href=wa(t); $('#tauto').textContent=car||'Toyota Tacoma 2018';
+}
+f.addEventListener('input',escribir); f.addEventListener('submit',e=>e.preventDefault());
+
+/* Trabajos publicados en su Facebook */
+const HECHOS=[['2018','Toyota Tacoma','Evaporador'],['2006','Toyota 4Runner','Compresor, condensador y tensor de la correa'],['2012','Smart','Evaporador y condensador'],['2007','Toyota FJ Cruiser','Evaporador'],['2022','Kia Forte','Evaporador']];
+$('#lista').innerHTML=HECHOS.map(([y,a,t])=>`<li><button type="button"><i>${y}</i><b>${a}</b><span>${t}</span></button></li>`).join('');
+$$('#lista button').forEach((b,i)=>b.addEventListener('click',()=>{const [y,a,t]=HECHOS[i]; como=`${a} ${y}, ${t.toLowerCase()}`; escribir(); $('#cotizar').scrollIntoView(); f.elements.auto.focus({preventScroll:true})}));
+
+/* Piezas: [nombre, qué hace, x, y, dibujo, texto x, texto y] */
+const PZ=[
+ ['Compresor','Empuja el gas por todo el circuito. Cuando falla, el aire sopla caliente o suena al prenderlo.',140,430,'<circle r="25"/><circle r="8"/><path d="M0-25V-8M0 8v17M-25 0h17M8 0h17"/>',140,518],
+ ['Condensador','Va al frente, delante del radiador, y le saca el calor al gas. Una piedra de la carretera lo puede picar.',140,215,'<path d="M-24-22H20q8 0 8 7t-8 7H-20q-8 0-8 8t8 7H20q8 0 8 8t-8 7H-24"/>',206,254],
+ ['Filtro secador','Le quita la humedad al gas. Se cambia cuando se abre el sistema.',380,130,'<rect x="-13" y="-28" width="26" height="56" rx="11"/><path d="M-13-8h26M-13 8h26"/>',380,58],
+ ['Válvula de expansión','Baja la presión de golpe, y ahí es que el gas se pone frío.',620,185,'<path d="M-24-18L24 18V-18L-24 18z"/>',554,212],
+ ['Evaporador','Está detrás del tablero. El aire pasa por él y sale frío por las rejillas. José publica muchos de estos en su Facebook.',620,350,'<path d="M-24-24v48M-12-24v48M0-24v48M12-24v48M24-24v48M-28-24h56M-28 24h56"/>',554,358],
+ ['Mangueras y sellos','Por ahí es que más se escapa el gas. Se busca el punto exacto y se cambia lo que haga falta.',380,440,'<path d="M-28 10q14-34 28-10t28-10"/>',380,528]];
+$('#pzs').innerHTML=PZ.map(([n,,x,y,d,tx,ty])=>{const an=tx===x?'middle':tx>x?'start':'end', w=n==='Válvula de expansión'?['Válvula de','expansión']:[n];
+ return `<g class="pz" role="button" tabindex="0" aria-label="${n}" aria-pressed="false"><circle class="cu" cx="${x}" cy="${y}" r="51"/><g class="de" transform="translate(${x} ${y})">${d}</g><text text-anchor="${an}">${w.map((l,i)=>`<tspan x="${tx}" ${i?'dy="1.15em"':`y="${ty}"`}>${l}</tspan>`).join('')}</text></g>`}).join('');
+function pieza(i){$$('.pz').forEach((p,k)=>p.setAttribute('aria-pressed',k===i)); const [n,t]=PZ[i]; $('#pt').textContent=n; $('#pp').textContent=t; $('#pw').textContent='Preguntar por esta pieza'; $('#pw').href=wa(`Saludos, José. Quiero preguntar por ${n==='Mangueras y sellos'?'las mangueras y sellos':n.startsWith('V')?'la válvula de expansión':'el '+n.toLowerCase()} del aire de mi auto. ¿Tiene la pieza?`)}
+$$('.pz').forEach((p,i)=>{p.addEventListener('click',()=>pieza(i)); p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pieza(i)}})}); pieza(4);
+
+/* Escena del evaporador */
+$('#rej').innerHTML=[[690,322],[920,322],[1400,322]].map(([x,y])=>`<rect x="${x}" y="${y}" width="190" height="104" rx="22" fill="#05080a" stroke="url(#cr)" stroke-width="6"/>${[26,52,78].map(k=>`<path d="M${x+14} ${y+k}h162" stroke="#46525c" stroke-width="7" stroke-linecap="round"/>`).join('')}<rect x="${x+72}" y="${y+43}" width="46" height="18" rx="7" fill="url(#cr)"/>`).join('');
+$('#soplo').innerHTML=[-1,1].flatMap(l=>[0,1,2,3].map(k=>{const x=900+l*(150+k*22), y=396+k*6; return `<path d="M${x} ${y}q${l*(20+k*14)} ${70-k*8} ${l*(26+k*34)} ${130-k*8}t${l*(10+k*40)} ${120-k*14}" pathLength="100" stroke-dasharray="62 38"/>`})).join('');
+const T0=[[700,304],[900,304],[1100,304],[698,446],[900,446],[1102,446],[694,636],[1106,636]], T1=T0.map((_,i)=>[738+i*46,657+(i%2)*8]);
+$('#tors').innerHTML=T0.map(()=>'<use href="#tor"/>').join('');
+const obra=$('#obra'), pasos=$$('.pasos li'), CORTES=[0,.14,.4,.62,.85], FIN=[.08,.38,.6,.84,1], tors=$$('#tors use'), aires=$$('#soplo path');
+const tr=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a))), su=v=>v*v*(3-2*v), mez=(a,b,v)=>a.map((x,i)=>Math.round(x+(b[i]-x)*v));
+let pend=false;
+function pintar(){
+ pend=false; const r=obra.getBoundingClientRect(); let p=tr(-r.top,0,r.height-innerHeight);
+ const n=CORTES.filter(c=>p>=c).length-1; if(quieto) p=FIN[n];
+ const baja=su(tr(p,.27,.38))-su(tr(p,.62,.71)), viejo=su(tr(p,.41,.49)), nuevo=su(tr(p,.49,.58)), frio=su(tr(p,.86,.97));
+ $('#tab').setAttribute('transform',`translate(0 ${baja*500})`);
+ $('#viejo').setAttribute('transform',`translate(${viejo*1150} ${-Math.sin(viejo*3.14)*40})`);
+ $('#nuevo').setAttribute('transform',`translate(${(nuevo-1)*1150} 0)`); $('#nuevo').style.visibility=nuevo?'visible':'hidden';
+ const ban=su(tr(p,.12,.15))-su(tr(p,.83,.86)); $('#band').setAttribute('transform',`translate(0 ${(1-ban)*120})`);
+ let fuera=0;
+ tors.forEach((t,i)=>{const s=su(tr(p,.15+i*.012,.185+i*.012)), v=su(tr(p,.71+i*.012,.745+i*.012)), k=s-v; if(k>.5) fuera++;
+  t.setAttribute('transform',`translate(${T0[i][0]+(T1[i][0]-T0[i][0])*k} ${T0[i][1]+(T1[i][1]-T0[i][1])*k-Math.sin(k*3.14)*70}) rotate(${k*540})`)});
+ $('#num').textContent=fuera;
+ const g=Math.round(92-51*frio), col=`rgb(${mez([255,122,72],[104,206,254],frio)})`;
+ $('#tgrad').textContent=g+'°'; $('#tgrad').style.fill=col; $('.fr').style.opacity=frio; $('.sol').style.opacity=1-frio*.3;
+ const sop=p<.12?1-tr(p,.08,.12):tr(p,.85,.87); $('#soplo').style.opacity=sop*.9; $('#soplo').style.stroke=col;
+ aires.forEach((a,i)=>a.style.strokeDashoffset=-p*2600-i*23);
+ pasos.forEach((l,i)=>l.classList.toggle('on',i===n));
+ const c=$('#cotizar').getBoundingClientRect(), v=$('#visita').getBoundingClientRect(), en=r.top<innerHeight*.5&&r.bottom>innerHeight*.6;
+ $('#barra').classList.toggle('on',!en&&scrollY>innerHeight*.8&&!(c.top<innerHeight*.8&&c.bottom>innerHeight*.2)&&v.top>innerHeight*.5);
+ $('#previa').classList.toggle('no',scrollY>innerHeight*.6);
+}
+const pedir=()=>{if(!pend){pend=true;requestAnimationFrame(pintar)}};
+addEventListener('scroll',pedir,{passive:true}); addEventListener('resize',pedir);
+escribir(); pintar();
+
+/* Aire frío que sale de la rejilla en la portada */
+if(!quieto){
+ const cv=$('#aire'), x=cv.getContext('2d'); let W,H,vis=true;
+ const med=()=>{W=cv.width=cv.clientWidth/2;H=cv.height=cv.clientHeight/2}; med(); addEventListener('resize',med);
+ const N=Array.from({length:26},()=>({t:Math.random(),y:Math.random(),r:.12+Math.random()*.16,v:.0011+Math.random()*.0014}));
+ const paso=()=>{x.clearRect(0,0,W,H); for(const n of N){n.t+=n.v; if(n.t>1){n.t=0;n.y=Math.random()}
+  const cx=W*(.28+n.t*.85), cy=H*(.18+n.y*.42+n.t*.16), R=Math.max(W,H)*n.r*(.35+n.t), g=x.createRadialGradient(cx,cy,0,cx,cy,R);
+  g.addColorStop(0,`rgba(205,232,245,${.13*Math.sin(n.t*3.14)})`); g.addColorStop(1,'rgba(205,232,245,0)'); x.fillStyle=g; x.fillRect(cx-R,cy-R,R*2,R*2)}
+  if(vis) requestAnimationFrame(paso)};
+ new IntersectionObserver(([e])=>{const a=vis; vis=e.isIntersecting; if(vis&&!a) paso()}).observe(cv); paso();
+}
+</script>
+</body>
+</html>
